@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 700px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .question {
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      background: #4facfe;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00c6ff;
+    }
+    #result {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>General Knowledge Quiz</h1>
+    <form id="quizForm">
+      <!-- Questions will be injected here -->
+    </form>
+    <button type="button" onclick="submitQuiz()">Submit Quiz</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {q: "What is the capital of Nigeria?", options: ["Lagos", "Abuja", "Kano", "Kaduna"], answer: "Abuja"},
+      {q: "Who is the current UN Secretary-General?", options: ["Ban Ki-moon", "António Guterres", "Kofi Annan", "John Kerry"], answer: "António Guterres"},
+      {q: "Which planet is known as the Red Planet?", options: ["Earth", "Venus", "Mars", "Jupiter"], answer: "Mars"},
+      {q: "What year did Nigeria gain independence?", options: ["1957", "1960", "1963", "1970"], answer: "1960"},
+      {q: "Who wrote 'Things Fall Apart'?", options: ["Wole Soyinka", "Chinua Achebe", "Ngugi wa Thiong'o", "Femi Osofisan"], answer: "Chinua Achebe"},
+      {q: "The chemical symbol for water is?", options: ["O2", "H2", "H2O", "CO2"], answer: "H2O"},
+      {q: "What is 12 × 12?", options: ["124", "140", "144", "120"], answer: "144"},
+      {q: "Largest continent in the world?", options: ["Africa", "Asia", "Europe", "America"], answer: "Asia"},
+      {q: "Who painted the Mona Lisa?", options: ["Michelangelo", "Leonardo da Vinci", "Picasso", "Raphael"], answer: "Leonardo da Vinci"},
+      {q: "Fastest land animal?", options: ["Lion", "Cheetah", "Horse", "Tiger"], answer: "Cheetah"},
+      {q: "What is the national currency of Japan?", options: ["Yuan", "Yen", "Won", "Dollar"], answer: "Yen"},
+      {q: "Which ocean is the largest?", options: ["Atlantic", "Pacific", "Indian", "Arctic"], answer: "Pacific"},
+      {q: "Who invented the light bulb?", options: ["Tesla", "Edison", "Newton", "Bell"], answer: "Edison"},
+      {q: "Nigeria is located in which continent?", options: ["Asia", "Africa", "Europe", "America"], answer: "Africa"},
+      {q: "The tallest mountain in the world is?", options: ["K2", "Kilimanjaro", "Everest", "Makalu"], answer: "Everest"},
+      {q: "Who discovered penicillin?", options: ["Einstein", "Fleming", "Curie", "Darwin"], answer: "Fleming"},
+      {q: "Which gas do humans need to breathe?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"], answer: "Oxygen"},
+      {q: "The study of the past is called?", options: ["Biology", "History", "Geography", "Archaeology"], answer: "History"},
+      {q: "How many states are in Nigeria?", options: ["34", "35", "36", "37"], answer: "36"},
+      {q: "Which organ pumps blood in the human body?", options: ["Liver", "Brain", "Heart", "Kidney"], answer: "Heart"}
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+
+    quizData.forEach((item, index) => {
+      const div = document.createElement("div");
+      div.classList.add("question");
+      div.innerHTML = `<p><b>${index+1}. ${item.q}</b></p>`;
+      const optionsDiv = document.createElement("div");
+      optionsDiv.classList.add("options");
+      item.options.forEach(opt => {
+        optionsDiv.innerHTML += `
+          <label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label>
+        `;
+      });
+      div.appendChild(optionsDiv);
+      quizForm.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      quizData.forEach((item, index) => {
+        const answer = document.querySelector(`input[name="q${index}"]:checked`);
+        if (answer && answer.value === item.answer) {
+          score++;
+        }
+      });
+      document.getElementById("result").innerHTML = 
+        `You scored <span style="color:blue">${score}</span> out of 20.`;
+    }
+  </script>
+</body>
+</html>
